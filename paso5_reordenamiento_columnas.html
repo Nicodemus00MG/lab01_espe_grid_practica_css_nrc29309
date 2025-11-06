@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 5 - Reordenamiento de Columnas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos personalizados */
+        .custom-col {
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .custom-row {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #95a5a6;
+        }
+
+        .col-1-style { background-color: #e74c3c; }
+        .col-2-style { background-color: #3498db; }
+        .col-3-style { background-color: #2ecc71; }
+        .col-4-style { background-color: #f39c12; }
+        .col-5-style { background-color: #9b59b6; }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .section-title {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .description {
+            background-color: #d5dbdb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .code-example {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Paso 5: Reordenamiento de Columnas</h1>
+
+        <div class="alert alert-primary">
+            <strong>¿Qué es Order?</strong> Las clases <code>order-*</code> permiten cambiar el orden visual de las columnas sin modificar el HTML. Esto es especialmente útil para adaptar el diseño según el tamaño de la pantalla.
+        </div>
+
+        <!-- Orden original -->
+        <div class="section-title">
+            <h3>1. Orden Original (Sin order)</h3>
+        </div>
+        <div class="description">
+            Cinco columnas en su orden natural: 1, 2, 3, 4, 5
+        </div>
+        <div class="row custom-row">
+            <div class="col">
+                <div class="custom-col col-1-style">
+                    Columna 1<br>
+                    <small>Sin order</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-2-style">
+                    Columna 2<br>
+                    <small>Sin order</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-3-style">
+                    Columna 3<br>
+                    <small>Sin order</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-4-style">
+                    Columna 4<br>
+                    <small>Sin order</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-5-style">
+                    Columna 5<br>
+                    <small>Sin order</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orden descendente -->
+        <div class="section-title">
+            <h3>2. Orden Descendente (5, 4, 3, 2, 1)</h3>
+        </div>
+        <div class="description">
+            Columnas reordenadas de forma descendente usando order-1 a order-5
+        </div>
+        <div class="code-example">
+            &lt;div class="col order-5"&gt;Columna 1&lt;/div&gt;<br>
+            &lt;div class="col order-4"&gt;Columna 2&lt;/div&gt;<br>
+            &lt;div class="col order-3"&gt;Columna 3&lt;/div&gt;<br>
+            &lt;div class="col order-2"&gt;Columna 4&lt;/div&gt;<br>
+            &lt;div class="col order-1"&gt;Columna 5&lt;/div&gt;
+        </div>
+        <div class="row custom-row">
+            <div class="col order-5">
+                <div class="custom-col col-1-style">
+                    Columna 1<br>
+                    <small>order-5 (aparece última)</small>
+                </div>
+            </div>
+            <div class="col order-4">
+                <div class="custom-col col-2-style">
+                    Columna 2<br>
+                    <small>order-4</small>
+                </div>
+            </div>
+            <div class="col order-3">
+                <div class="custom-col col-3-style">
+                    Columna 3<br>
+                    <small>order-3 (mantiene posición)</small>
+                </div>
+            </div>
+            <div class="col order-2">
+                <div class="custom-col col-4-style">
+                    Columna 4<br>
+                    <small>order-2</small>
+                </div>
+            </div>
+            <div class="col order-1">
+                <div class="custom-col col-5-style">
+                    Columna 5<br>
+                    <small>order-1 (aparece primera)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orden personalizado -->
+        <div class="section-title">
+            <h3>3. Orden Personalizado</h3>
+        </div>
+        <div class="description">
+            Orden personalizado: 3, 1, 5, 2, 4
+        </div>
+        <div class="row custom-row">
+            <div class="col order-2">
+                <div class="custom-col col-1-style">
+                    Columna 1<br>
+                    <small>order-2 (2da posición)</small>
+                </div>
+            </div>
+            <div class="col order-4">
+                <div class="custom-col col-2-style">
+                    Columna 2<br>
+                    <small>order-4 (4ta posición)</small>
+                </div>
+            </div>
+            <div class="col order-1">
+                <div class="custom-col col-3-style">
+                    Columna 3<br>
+                    <small>order-1 (1ra posición)</small>
+                </div>
+            </div>
+            <div class="col order-5">
+                <div class="custom-col col-4-style">
+                    Columna 4<br>
+                    <small>order-5 (5ta posición)</small>
+                </div>
+            </div>
+            <div class="col order-3">
+                <div class="custom-col col-5-style">
+                    Columna 5<br>
+                    <small>order-3 (3ra posición)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order first y last -->
+        <div class="section-title">
+            <h3>4. Order First y Last</h3>
+        </div>
+        <div class="description">
+            Usando order-first (equivalente a order--1) y order-last (equivalente a order-13)
+        </div>
+        <div class="row custom-row">
+            <div class="col">
+                <div class="custom-col col-1-style">
+                    Columna 1<br>
+                    <small>Sin order (posición normal)</small>
+                </div>
+            </div>
+            <div class="col order-last">
+                <div class="custom-col col-2-style">
+                    Columna 2<br>
+                    <small>order-last (va al final)</small>
+                </div>
+            </div>
+            <div class="col order-first">
+                <div class="custom-col col-3-style">
+                    Columna 3<br>
+                    <small>order-first (va al inicio)</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-4-style">
+                    Columna 4<br>
+                    <small>Sin order (posición normal)</small>
+                </div>
+            </div>
+            <div class="col">
+                <div class="custom-col col-5-style">
+                    Columna 5<br>
+                    <small>Sin order (posición normal)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order responsive -->
+        <div class="section-title">
+            <h3>5. Order Responsive (Cambia según tamaño de pantalla)</h3>
+        </div>
+        <div class="description">
+            En móvil: orden 1, 2, 3. En desktop: orden 3, 1, 2
+        </div>
+        <div class="alert alert-warning">
+            <strong>Prueba:</strong> Redimensiona la ventana para ver cómo cambia el orden de las columnas.
+        </div>
+        <div class="row custom-row">
+            <div class="col-12 col-md-4 order-1 order-md-2">
+                <div class="custom-col col-1-style">
+                    Columna 1<br>
+                    <small>Móvil: 1° | Desktop: 2°</small><br>
+                    <small>order-1 order-md-2</small>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 order-2 order-md-3">
+                <div class="custom-col col-2-style">
+                    Columna 2<br>
+                    <small>Móvil: 2° | Desktop: 3°</small><br>
+                    <small>order-2 order-md-3</small>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 order-3 order-md-1">
+                <div class="custom-col col-3-style">
+                    Columna 3<br>
+                    <small>Móvil: 3° | Desktop: 1°</small><br>
+                    <small>order-3 order-md-1</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Caso de uso práctico -->
+        <div class="section-title">
+            <h3>6. Caso Práctico: Sidebar en Móvil vs Desktop</h3>
+        </div>
+        <div class="description">
+            En móvil el contenido principal aparece primero, en desktop el sidebar aparece primero
+        </div>
+        <div class="row custom-row">
+            <div class="col-12 col-md-8 order-1 order-md-2">
+                <div class="custom-col col-2-style">
+                    <strong>Contenido Principal</strong><br>
+                    <small>Móvil: Primero | Desktop: Segundo</small><br>
+                    <small>order-1 order-md-2</small>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 order-2 order-md-1">
+                <div class="custom-col col-4-style">
+                    <strong>Sidebar</strong><br>
+                    <small>Móvil: Segundo | Desktop: Primero</small><br>
+                    <small>order-2 order-md-1</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success mt-4">
+            <strong>Resumen de Order:</strong>
+            <ul class="mb-0">
+                <li><code>order-0</code> a <code>order-5</code>: Establece el orden de aparición (0 por defecto)</li>
+                <li><code>order-first</code>: Coloca el elemento primero (equivale a order--1)</li>
+                <li><code>order-last</code>: Coloca el elemento último (equivale a order-13)</li>
+                <li><code>order-md-*</code>, <code>order-lg-*</code>: Order responsive según tamaño de pantalla</li>
+                <li>Los elementos se ordenan de menor a mayor valor</li>
+                <li>Perfecto para reorganizar el layout según el dispositivo</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Autor: Josue Nicolas Muñoz Gualotuña -->
+    <!-- NRC: 29309 -->
+    <!-- Aplicación de Tecnologías Web -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

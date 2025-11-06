@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Josue Nicolas Muñoz Gualotuña</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Paleta de colores moderna */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --light-bg: #ecf0f1;
+            --dark-bg: #34495e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+            opacity: 0.95;
+        }
+
+        /* Main Content Styles */
+        main {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+
+        main h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        main p {
+            text-align: justify;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Aside Styles */
+        aside {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            text-align: center;
+            color: white;
+        }
+
+        aside h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100%;
+            max-width: 250px;
+            height: 250px;
+            margin: 0 auto 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Cards Styles */
+        .card-custom {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            border: none;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-custom h3 {
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .card-fortalezas h3 {
+            background: linear-gradient(135deg, var(--success-color) 0%, #27ae60 100%);
+        }
+
+        .card-debilidades h3 {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #c0392b 100%);
+        }
+
+        .card-habilidades h3 {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #e67e22 100%);
+        }
+
+        .card-custom ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-custom ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-custom ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card-custom ul li i {
+            margin-right: 10px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .card-fortalezas ul li i {
+            color: var(--success-color);
+        }
+
+        .card-debilidades ul li i {
+            color: var(--accent-color);
+        }
+
+        .card-habilidades ul li i {
+            color: var(--warning-color);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 25px 0;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer strong {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-custom {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Animación sutil */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- HEADER: 12 columnas - Nombres completos -->
+        <div class="row">
+            <div class="col-12">
+                <header class="fade-in">
+                    <div class="container">
+                        <h1><i class="fas fa-user-circle"></i> Josue Nicolas Muñoz Gualotuña</h1>
+                        <p><i class="fas fa-code"></i> Desarrollador Web Full Stack | <i class="fas fa-laptop-code"></i> Especialista en Tecnologías Web</p>
+                    </div>
+                </header>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <!-- MAIN: 8 columnas - Biografía -->
+                <div class="col-12 col-lg-8">
+                    <main class="fade-in">
+                        <h2><i class="fas fa-book"></i> Biografía</h2>
+                        <p>
+                            Soy <strong>Josue Nicolas Muñoz Gualotuña</strong>, un apasionado desarrollador web con experiencia en el diseño y 
+                            desarrollo de aplicaciones web modernas y escalables. Mi trayectoria profesional se ha enfocado en crear 
+                            soluciones tecnológicas innovadoras que mejoren la experiencia del usuario y optimicen los procesos empresariales.
+                        </p>
+                        <p>
+                            Con un sólido conocimiento en tecnologías de frontend y backend, he trabajado en diversos proyectos que abarcan 
+                            desde sitios web corporativos hasta aplicaciones empresariales complejas. Mi enfoque se centra en escribir 
+                            código limpio, mantenible y siguiendo las mejores prácticas de la industria.
+                        </p>
+                        <p>
+                            Me especializo en el desarrollo con JavaScript/TypeScript, frameworks modernos como React, Angular y Vue.js, 
+                            así como en tecnologías backend incluyendo Node.js, Python y bases de datos tanto SQL como NoSQL. Además, 
+                            tengo experiencia en la implementación de arquitecturas basadas en microservicios y en el despliegue de 
+                            aplicaciones en la nube utilizando plataformas como AWS y Azure.
+                        </p>
+                        <p>
+                            Actualmente estoy cursando estudios en <strong>Ingeniería en Tecnologías de la Información</strong>, 
+                            donde continúo ampliando mis conocimientos en áreas como desarrollo web, bases de datos, seguridad informática 
+                            y arquitectura de software. Mi objetivo es convertirme en un profesional integral capaz de diseñar y desarrollar 
+                            soluciones tecnológicas de alto impacto.
+                        </p>
+                        <p>
+                            Más allá de la programación, me apasiona estar al día con las últimas tendencias tecnológicas, participar en 
+                            comunidades de desarrolladores y contribuir con proyectos open source. Creo firmemente en el aprendizaje 
+                            continuo y en compartir conocimientos con la comunidad.
+                        </p>
+                    </main>
+                </div>
+
+                <!-- ASIDE: 4 columnas - Foto -->
+                <div class="col-12 col-lg-4">
+                    <aside class="fade-in">
+                        <h2><i class="fas fa-camera"></i> Perfil</h2>
+                        <img src="foto_perfil.png" alt="Josue Nicolas Muñoz Gualotuña" class="profile-photo">
+                        <!-- Si la imagen no carga, usar placeholder -->
+                        <!-- <div class="photo-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div> -->
+                        <h4 style="margin-top: 15px;">Josue Nicolas Muñoz Gualotuña</h4>
+                        <p style="margin: 10px 0;"><i class="fas fa-graduation-cap"></i> Estudiante de Ingeniería en TI</p>
+                        <p style="margin: 10px 0;"><i class="fas fa-map-marker-alt"></i> Ecuador</p>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ELEMENTOS CELESTES: 3 Cards con justify-around -->
+            <div class="row justify-content-around mt-4">
+                <!-- Card 1: Fortalezas -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom card-fortalezas fade-in">
+                        <h3><i class="fas fa-star"></i> Fortalezas</h3>
+                        <ul>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong>Resolución de Problemas:</strong> Capacidad analítica para encontrar soluciones eficientes</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong>Trabajo en Equipo:</strong> Colaboración efectiva en entornos multidisciplinarios</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong>Adaptabilidad:</strong> Rápida adopción de nuevas tecnologías y frameworks</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong>Autodidacta:</strong> Aprendizaje continuo y proactivo</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong>Atención al Detalle:</strong> Código limpio y bien documentado</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Debilidades -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom card-debilidades fade-in">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Debilidades</h3>
+                        <ul>
+                            <li>
+                                <i class="fas fa-times-circle"></i>
+                                <span><strong>Perfeccionismo:</strong> A veces dedico tiempo extra en detalles mínimos</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-times-circle"></i>
+                                <span><strong>Impaciencia:</strong> Con procesos lentos o ineficientes</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-times-circle"></i>
+                                <span><strong>Delegación:</strong> Tendencia a querer hacer todo personalmente</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-times-circle"></i>
+                                <span><strong>Multitasking Excesivo:</strong> Intentar abordar múltiples proyectos simultáneamente</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-times-circle"></i>
+                                <span><strong>Autocrítica:</strong> Tendencia a ser muy exigente conmigo mismo</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3: Habilidades -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom card-habilidades fade-in">
+                        <h3><i class="fas fa-tools"></i> Habilidades</h3>
+                        <ul>
+                            <li>
+                                <i class="fas fa-code"></i>
+                                <span><strong>Frontend:</strong> HTML5, CSS3, JavaScript, TypeScript, React, Angular, Vue.js</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-server"></i>
+                                <span><strong>Backend:</strong> Node.js, Express, Python, Django, PHP</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-database"></i>
+                                <span><strong>Bases de Datos:</strong> MySQL, PostgreSQL, MongoDB, Firebase</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-mobile-alt"></i>
+                                <span><strong>Responsive Design:</strong> Bootstrap, Tailwind CSS, Material UI</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-git-alt"></i>
+                                <span><strong>Control de Versiones:</strong> Git, GitHub, GitLab</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-cloud"></i>
+                                <span><strong>Cloud & DevOps:</strong> AWS, Azure, Docker, CI/CD</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER: 12 columnas -->
+        <div class="row">
+            <div class="col-12">
+                <footer>
+                    <div class="container">
+                        <p><strong>Aplicación de Tecnologías Web</strong></p>
+                        <p><strong>NRC:</strong> 29309</p>
+                        <p style="margin-top: 15px;"><i class="fas fa-envelope"></i> josuemunioz@example.com | 
+                           <i class="fas fa-phone"></i> +593 99 999 9999 | 
+                           <i class="fab fa-github"></i> github.com/josuemunioz</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                            © 2025 Josue Nicolas Muñoz Gualotuña - Todos los derechos reservados
+                        </p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para animaciones -->
+    <script>
+        // Agregar clase fade-in a elementos cuando sean visibles
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.card-custom').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

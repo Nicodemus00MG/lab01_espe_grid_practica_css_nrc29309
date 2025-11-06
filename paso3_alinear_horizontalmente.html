@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 3 - Alineación Horizontal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos personalizados */
+        .custom-col {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .custom-row {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #95a5a6;
+        }
+
+        .col-1-style { background-color: #e74c3c; }
+        .col-2-style { background-color: #2ecc71; }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .section-title {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .description {
+            background-color: #d5dbdb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Paso 3: Alineación Horizontal con Grid</h1>
+
+        <!-- justify-content-start -->
+        <div class="section-title">
+            <h3>1. Alineación al Inicio (justify-content-start)</h3>
+        </div>
+        <div class="description">
+            Las columnas se alinean al inicio del contenedor (izquierda por defecto)
+        </div>
+        <div class="row custom-row justify-content-start">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- justify-content-center -->
+        <div class="section-title">
+            <h3>2. Alineación al Centro (justify-content-center)</h3>
+        </div>
+        <div class="description">
+            Las columnas se centran horizontalmente en el contenedor
+        </div>
+        <div class="row custom-row justify-content-center">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- justify-content-end -->
+        <div class="section-title">
+            <h3>3. Alineación al Final (justify-content-end)</h3>
+        </div>
+        <div class="description">
+            Las columnas se alinean al final del contenedor (derecha por defecto)
+        </div>
+        <div class="row custom-row justify-content-end">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- justify-content-around -->
+        <div class="section-title">
+            <h3>4. Espaciado Alrededor (justify-content-around)</h3>
+        </div>
+        <div class="description">
+            Distribuye el espacio igualmente alrededor de cada columna. Los espacios entre columnas son el doble que los espacios en los extremos.
+        </div>
+        <div class="row custom-row justify-content-around">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- justify-content-between -->
+        <div class="section-title">
+            <h3>5. Espaciado Entre Elementos (justify-content-between)</h3>
+        </div>
+        <div class="description">
+            La primera columna se pega al inicio y la última al final, distribuyendo el espacio restante equitativamente entre las columnas.
+        </div>
+        <div class="row custom-row justify-content-between">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- justify-content-evenly -->
+        <div class="section-title">
+            <h3>6. Espaciado Uniforme (justify-content-evenly)</h3>
+        </div>
+        <div class="description">
+            Distribuye el espacio uniformemente, incluyendo los espacios en los extremos (todos los espacios son iguales)
+        </div>
+        <div class="row custom-row justify-content-evenly">
+            <div class="col-3">
+                <div class="custom-col col-1-style">
+                    Columna 1
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="custom-col col-2-style">
+                    Columna 2
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparación visual con 3 columnas -->
+        <div class="section-title">
+            <h3>7. Comparación con Tres Columnas</h3>
+        </div>
+        
+        <h4 class="mt-4">justify-content-around</h4>
+        <div class="row custom-row justify-content-around">
+            <div class="col-2">
+                <div class="custom-col col-1-style">Col 1</div>
+            </div>
+            <div class="col-2">
+                <div class="custom-col col-2-style">Col 2</div>
+            </div>
+            <div class="col-2">
+                <div class="custom-col col-1-style">Col 3</div>
+            </div>
+        </div>
+
+        <h4>justify-content-between</h4>
+        <div class="row custom-row justify-content-between">
+            <div class="col-2">
+                <div class="custom-col col-1-style">Col 1</div>
+            </div>
+            <div class="col-2">
+                <div class="custom-col col-2-style">Col 2</div>
+            </div>
+            <div class="col-2">
+                <div class="custom-col col-1-style">Col 3</div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4">
+            <strong>Resumen:</strong> 
+            <ul class="mb-0">
+                <li><code>justify-content-start</code>: Alinea al inicio</li>
+                <li><code>justify-content-center</code>: Centra horizontalmente</li>
+                <li><code>justify-content-end</code>: Alinea al final</li>
+                <li><code>justify-content-around</code>: Espacio alrededor de cada elemento</li>
+                <li><code>justify-content-between</code>: Espacio entre elementos (extremos pegados)</li>
+                <li><code>justify-content-evenly</code>: Espacio uniforme en todos lados</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Autor: Josue Nicolas Muñoz Gualotuña -->
+    <!-- NRC: 29309 -->
+    <!-- Aplicación de Tecnologías Web -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
